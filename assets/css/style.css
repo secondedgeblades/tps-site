@@ -1919,6 +1919,14 @@ body:not(.home-shell) main > .mb-8:first-child img {
 
 .accent-bf { --card-accent: var(--color-bf); }
 
+:root {
+  --color-uf: #4a5970;
+  --color-jibbletts: #6b7f5e;
+}
+
+.accent-uf { --card-accent: var(--color-uf); }
+.accent-jibbletts { --card-accent: var(--color-jibbletts); }
+
 /* --- Hero --- */
 
 .revamp-hero {
