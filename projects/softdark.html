@@ -10,42 +10,29 @@
   <meta property="og:image" content="https://thepigletssatchel.ca/assets/images/softdark_hero.jpg">
   <meta property="og:url" content="https://thepigletssatchel.ca/projects/softdark.html">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="../assets/css/tailwind.css">
-  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/style.css?v=4.0">
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <header class="topbar sitewide-topbar">
-    <a href="../index.html" class="studio-brand" aria-label="The Piglet's Satchel home">
-      <img src="../assets/images/logo-v3.png" alt="">
-      <span>
-        <strong>The Piglet's Satchel</strong>
-        <small>An anthology studio</small>
-      </span>
-    </a>
-
-    <nav class="desktop-nav" aria-label="Primary navigation">
-      <a href="../index.html#worlds">Worlds</a>
-      <a href="../index.html#shop">Shop</a>
-      <a href="../index.html#commissions">Commissions</a>
-      <a href="../about.html">About</a>
-      <a href="../index.html#footer-contact">Contact</a>
-    </nav>
-
-    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
-        <path d="M4 7h16M4 12h16M4 17h16" stroke-width="1.6" stroke-linecap="round"/>
-      </svg>
-    </button>
-  </header>
-
-  <nav id="mobile-menu" class="mobile-nav hidden" aria-label="Mobile navigation">
+<header class="site-nav">
+  <a href="../index.html" class="site-brand">The Piglet's Satchel</a>
+  <nav class="site-links" aria-label="Primary navigation">
     <a href="../index.html#worlds">Worlds</a>
-    <a href="../index.html#shop">Shop</a>
-    <a href="../index.html#commissions">Commissions</a>
+    <a href="../shop.html">Shop</a>
     <a href="../about.html">About</a>
-    <a href="../index.html#footer-contact">Contact</a>
   </nav>
+  <button class="nav-toggle" id="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+      <path d="M4 7h16M4 12h16M4 17h16"/>
+    </svg>
+  </button>
+</header>
+
+<nav id="mobile-menu" class="hidden" aria-label="Mobile navigation">
+  <a href="../index.html#worlds">Worlds</a>
+  <a href="../shop.html">Shop</a>
+  <a href="../about.html">About</a>
+</nav>
 
   <main class="flex-1 max-w-4xl mx-auto px-6 py-16 md:py-24">
 
@@ -181,30 +168,44 @@
     <a href="../shop.html" class="project-shop-link">View full shop &rarr;</a>
   </section>
 
-  <footer id="contact" class="bg-[#2D2A26] text-[#B8B0A6] px-6 py-12 mt-auto">
-    <div class="max-w-5xl mx-auto">
-      <div class="grid md:grid-cols-2 gap-8 mb-8">
-        <div>
-          <h3 class="font-display text-lg text-[#FAF7F2] mb-3">The Piglet's Satchel</h3>
-          <p class="text-sm leading-relaxed">One person making things because making things is fun. Fiction, music, and art curated as a collection of worlds.</p>
-        </div>
-        <div class="flex flex-col md:items-end gap-2 text-sm">
-          <a href="https://thepigletssatchel.tumblr.com" class="hover:text-[#FAF7F2] transition-colors underline decoration-[#4A453F] underline-offset-4">Tumblr</a>
-          <a href="https://www.youtube.com/channel/UCoem17n8G0htUS-azRIpjow" class="hover:text-[#FAF7F2] transition-colors underline decoration-[#4A453F] underline-offset-4">YouTube</a>
-          <a href="https://www.etsy.com/shop/ThePigletsSatchel" class="hover:text-[#FAF7F2] transition-colors underline decoration-[#4A453F] underline-offset-4">Etsy</a>
-        </div>
-      </div>
-      <hr class="border-[#4A453F] mb-6">
-      <div class="flex items-center justify-end text-[10px] tracking-widest uppercase">
-        <span>&copy; 2026</span>
-      </div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="footer-brand">The Piglet's Satchel</span>
+    <form class="footer-newsletter" action="https://formsubmit.co/secondedgeblades@gmail.com" method="POST">
+      <input type="email" name="email" placeholder="Email for studio updates" autocomplete="email" aria-label="Email address for studio updates">
+      <button type="submit">Subscribe</button>
+    </form>
+    <div class="footer-socials">
+      <a href="https://www.instagram.com/thepigletssatchel/" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a href="https://www.youtube.com/channel/UCoem17n8G0htUS-azRIpjow" target="_blank" rel="noopener" aria-label="YouTube">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3V9z"/></svg>
+      </a>
+      <a href="https://www.etsy.com/shop/ThePigletsSatchel" target="_blank" rel="noopener" aria-label="Etsy">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 4h12M8 4v16M8 12h9M8 20h12"/></svg>
+      </a>
     </div>
-  </footer>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 The Piglet's Satchel. All rights reserved.</span>
+    <span><a href="../terms.html">Terms</a> &middot; <a href="../privacy.html">Privacy</a></span>
+  </div>
+</footer>
 
   <script>
-    document.getElementById('menu-toggle').addEventListener('click', function() {
-      document.getElementById('mobile-menu')?.classList.toggle('hidden');
+  const menuToggle = document.getElementById('menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  menuToggle.addEventListener('click', function () {
+    const isHidden = mobileMenu.classList.toggle('hidden');
+    menuToggle.setAttribute('aria-expanded', String(!isHidden));
+  });
+  mobileMenu.querySelectorAll('a').forEach(function(link) {
+    link.addEventListener('click', function () {
+      mobileMenu.classList.add('hidden');
+      menuToggle.setAttribute('aria-expanded', 'false');
     });
+  });
     const reveals = document.querySelectorAll('.reveal');
     if (reveals.length) {
       const observer = new IntersectionObserver((entries) => {
