@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Piglet's Satchel | Strange work, carefully made.</title>
   <meta name="description" content="The Piglet's Satchel is a one-person studio making sketch-based characters, limited prints, and worlds worth wandering through.">
-
   <meta property="og:title" content="The Piglet's Satchel | Strange work, carefully made.">
   <meta property="og:description" content="Sketch-based characters, limited prints, and worlds worth wandering through.">
   <meta property="og:image" content="https://thepigletssatchel.ca/assets/images/logo-v3.png">
@@ -15,482 +14,145 @@
   <meta name="twitter:title" content="The Piglet's Satchel">
   <meta name="twitter:description" content="Strange work, carefully made.">
   <meta name="twitter:image" content="https://thepigletssatchel.ca/assets/images/logo-v3.png">
-
   <link rel="icon" type="image/png" href="assets/images/logo-v3.png">
-  <link rel="stylesheet" href="assets/css/tailwind.css">
-  <link rel="stylesheet" href="assets/css/style.css?v=3.4">
-  <script src="https://js.stripe.com/v3/"></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=4.0">
 </head>
-<body class="home-shell">
-<div class="studio-window">
+<body>
 
-  <!-- NAV -->
-  <header class="topbar">
-    <a href="index.html" class="studio-brand" aria-label="The Piglet's Satchel home">
-      <img src="assets/images/logo-v3.png" alt="">
-      <span>
-        <strong>The Piglet's Satchel</strong>
-        <small>An art studio</small>
-      </span>
-    </a>
-    <nav class="desktop-nav" aria-label="Primary navigation">
-      <a href="#worlds">Worlds</a>
-      <a href="#shop">Shop</a>
-      <a href="#commissions">Commissions</a>
-      <a href="about.html">About</a>
-      <a href="#footer-contact">Contact</a>
-    </nav>
-    <button id="cart-toggle" class="cart-toggle" aria-label="Open cart">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4H6zM3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
-      <span id="cart-badge" class="cart-badge" hidden>0</span>
-    </button>
-    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
-        <path d="M4 7h16M4 12h16M4 17h16" stroke-width="1.6" stroke-linecap="round"/>
-      </svg>
-    </button>
-  </header>
-
-  <nav id="mobile-menu" class="mobile-nav hidden" aria-label="Mobile navigation">
+<!-- NAV -->
+<header class="site-nav">
+  <a href="index.html" class="site-brand">The Piglet's Satchel</a>
+  <nav class="site-links" aria-label="Primary navigation">
     <a href="#worlds">Worlds</a>
-    <a href="#shop">Shop</a>
-    <a href="#commissions">Commissions</a>
+    <a href="shop.html">Shop</a>
     <a href="about.html">About</a>
-    <a href="#footer-contact">Contact</a>
   </nav>
+  <button class="nav-toggle" id="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+      <path d="M4 7h16M4 12h16M4 17h16"/>
+    </svg>
+  </button>
+</header>
 
-  <main>
+<nav id="mobile-menu" class="hidden" aria-label="Mobile navigation">
+  <a href="#worlds">Worlds</a>
+  <a href="shop.html">Shop</a>
+  <a href="about.html">About</a>
+</nav>
 
-    <!-- LAUNCH BANNER -->
-    <div class="launch-banner">
-      <span class="launch-banner-dot"></span>
-      <span>Battle Fairies prints available now &middot; Limited to 5 of each</span>
-      <a href="#shop">Get yours &rarr;</a>
+<!-- WORLDS -->
+<main id="worlds" class="worlds">
+
+  <!-- 1: Battle Fairies — text left, image right -->
+  <article class="world-entry">
+    <div class="world-text">
+      <p class="world-label">Battle Fairies &nbsp;·&nbsp; Buy</p>
+      <h2 class="world-title">Battle Fairies</h2>
+      <p class="world-desc">Sketched fairies with large weapons. Limited run prints on shimmer paper.</p>
+      <a href="shop.html" class="world-link">Shop prints →</a>
     </div>
-
-    <!-- HERO -->
-    <section class="revamp-hero">
-      <div class="revamp-hero-copy">
-        <p class="hero-release-kicker">An art studio</p>
-        <h1>Strange work, carefully made.</h1>
-        <div class="short-rule"></div>
-        <p>Sketch-based characters, limited prints, and worlds worth wandering through.</p>
-        <div class="revamp-hero-actions">
-          <a href="#worlds" class="concept-button dark">Explore Worlds &rarr;</a>
-          <a href="#shop" class="concept-button light">Shop Prints</a>
-        </div>
-      </div>
-      <div class="revamp-hero-art">
-        <button class="hero-art-frame hero-photo-frame lb-trigger" data-src="assets/images/softdark_hero.jpg" data-alt="The Soft Dark — creature art" aria-label="View full size" style="cursor:zoom-in;border:none;text-align:left;">
-          <img src="assets/images/softdark_hero.jpg" alt="The Soft Dark — creature art by The Piglet's Satchel">
-        </button>
-      </div>
-    </section>
-
-    <!-- WORLDS -->
-    <section id="worlds" class="revamp-worlds">
-      <div class="revamp-section-head">
-        <p class="panel-kicker">Worlds</p>
-      </div>
-
-      <div class="worlds-grid">
-        <!-- The Soft Dark -->
-        <a href="projects/softdark.html" class="world-card-v2 accent-softdark">
-          <div class="wcv2-image lb-trigger" data-src="assets/images/softdark-cast.webp" data-alt="The Soft Dark — creature cast">
-            <img src="assets/images/softdark-cast.webp" alt="The Soft Dark creature cast">
-          </div>
-          <div class="wcv2-body">
-            <p class="wcv2-medium">Read · Look</p>
-            <h3>The Soft Dark</h3>
-            <p class="wcv2-desc">Creature portraits from somewhere between the known and the not.</p>
-            <span class="wcv2-arrow">&rarr;</span>
-          </div>
-        </a>
-
-        <!-- Tales from the Middle -->
-        <a href="projects/tales.html" class="world-card-v2 accent-tales">
-          <div class="wcv2-image lb-trigger" data-src="assets/images/neighborly-audit.webp" data-alt="Tales from the Middle — Neighbours">
-            <img src="assets/images/neighborly-audit.webp" alt="Tales from the Middle — Neighbours">
-          </div>
-          <div class="wcv2-body">
-            <p class="wcv2-medium">Read · Look</p>
-            <h3>Tales from the Middle</h3>
-            <p class="wcv2-desc">Things that matter, things that bother me, things I just wanted to make.</p>
-            <span class="wcv2-arrow">&rarr;</span>
-          </div>
-        </a>
-
-        <!-- Battle Fairies -->
-        <a href="#shop" class="world-card-v2 accent-bf">
-          <div class="wcv2-image lb-trigger" data-src="assets/images/battle-fairies/bf-cat-lady.jpg" data-alt="Battle Fairies — Cat Lady">
-            <img src="assets/images/battle-fairies/bf-cat-lady.jpg" alt="Battle Fairies — Cat Lady">
-          </div>
-          <div class="wcv2-body">
-            <p class="wcv2-medium">Look · Buy</p>
-            <h3>Battle Fairies</h3>
-            <p class="wcv2-desc">Sketched fairies with large weapons. Limited run prints on shimmer paper.</p>
-            <span class="wcv2-arrow">&rarr;</span>
-          </div>
-        </a>
-
-        <!-- The Unknown Familiar -->
-        <a href="https://www.youtube.com/channel/UCoem17n8G0htUS-azRIpjow" class="world-card-v2 accent-uf" target="_blank" rel="noopener">
-          <div class="wcv2-image lb-trigger" data-src="assets/images/unknown-familiar/seen.jpg" data-alt="The Unknown Familiar">
-            <img src="assets/images/unknown-familiar/seen.jpg" alt="The Unknown Familiar">
-          </div>
-          <div class="wcv2-body">
-            <p class="wcv2-medium">Watch</p>
-            <h3>The Unknown Familiar</h3>
-            <p class="wcv2-desc">A young woman reconnecting with an old and unusual friend.</p>
-            <span class="wcv2-arrow">&rarr;</span>
-          </div>
-        </a>
-
-        <!-- The Jibbletts -->
-        <a href="https://www.instagram.com/thepigletssatchel/" class="world-card-v2 accent-jibbletts" target="_blank" rel="noopener">
-          <div class="wcv2-image lb-trigger" data-src="assets/images/jibbletts/outside-time.jpg" data-alt="The Jibbletts — Outside Time">
-            <img src="assets/images/jibbletts/outside-time.jpg" alt="The Jibbletts — Outside Time">
-          </div>
-          <div class="wcv2-body">
-            <p class="wcv2-medium">Look</p>
-            <h3>The Jibbletts</h3>
-            <p class="wcv2-desc">Small, fluffy, and only for very, VERY patient people.</p>
-            <span class="wcv2-arrow">&rarr;</span>
-          </div>
-        </a>
-      </div>
-
-      <!-- Archive -->
-      <div class="archive-divider">
-        <span>Archive</span>
-      </div>
-
-      <div class="archive-row">
-        <div class="archive-card">
-          <div class="archive-card-image">
-            <img src="assets/images/ruby-cover.jpg" alt="Ruby &amp; the Guardian">
-          </div>
-          <div class="archive-card-body">
-            <span class="archive-badge sold-out">Sold Out</span>
-            <h4>Ruby &amp; the Guardian</h4>
-          </div>
-        </div>
-
-        <div class="archive-card">
-          <div class="archive-card-image">
-            <img src="assets/images/seb-hero.jpg" alt="Second Edge Blades">
-          </div>
-          <div class="archive-card-body">
-            <span class="archive-badge on-hold">On Hold</span>
-            <h4>Second Edge Blades</h4>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SHOP -->
-    <section id="shop" class="revamp-shop">
-      <div class="revamp-section-head shop-head">
-        <div>
-          <p class="panel-kicker">First Official Release</p>
-          <h2 class="revamp-section-title">Battle Fairies Prints</h2>
-          <p class="shop-subhead">Hand-printed in-house on shimmer paper &middot; Limited to 5 of each &middot; Once sold, not reprinted</p>
-        </div>
-        <button class="shop-head-photo lb-trigger" data-src="assets/images/battle-fairies/bf-prints-photo.jpg" data-alt="Battle Fairies prints on shimmer paper" aria-label="View prints photo full size" style="cursor:zoom-in;border:none;padding:0;background:none;">
-          <img src="assets/images/battle-fairies/bf-prints-photo.jpg" alt="Battle Fairies prints fanned out on shimmer paper">
-        </button>
-      </div>
-
-      <div class="print-grid">
-
-        <div class="print-card">
-          <button class="print-card-image lb-trigger" data-src="assets/images/battle-fairies/bf-warrior-fairy.jpg" data-alt="Warrior Fairy — Battle Fairies print" aria-label="View Warrior Fairy full size">
-            <img src="assets/images/battle-fairies/bf-warrior-fairy.jpg" alt="Warrior Fairy print">
-            <span class="lb-zoom-hint">&#x26F6;</span>
-          </button>
-          <div class="print-card-body">
-            <h3>Warrior Fairy</h3>
-            <p class="print-size">8.5 × 11 in</p>
-            <p class="print-price">$20 <span class="print-currency">CAD</span></p>
-            <p class="print-shipping-info">$12 CA/US &middot; $32 Intl &middot; Free over $90</p>
-            <div class="print-card-actions">
-              <button class="concept-button dark add-to-cart-btn"
-                data-price-id="price_1TqiM91Ks67NRN3TXvxL6ebN"
-                data-name="Warrior Fairy"
-                data-size="8.5 × 11 in"
-                data-price="20"
-                data-img="assets/images/battle-fairies/bf-warrior-fairy.jpg">Add to Cart</button>
-              <button class="concept-button light buy-btn" data-price="price_1TqiM91Ks67NRN3TXvxL6ebN">Buy Now</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="print-card">
-          <button class="print-card-image lb-trigger" data-src="assets/images/battle-fairies/bf-hammer-time.jpg" data-alt="Hammer Time — Battle Fairies print" aria-label="View Hammer Time full size">
-            <img src="assets/images/battle-fairies/bf-hammer-time.jpg" alt="Hammer Time print">
-            <span class="lb-zoom-hint">&#x26F6;</span>
-          </button>
-          <div class="print-card-body">
-            <h3>Hammer Time</h3>
-            <p class="print-size">8.5 × 8.5 in</p>
-            <p class="print-price">$20 <span class="print-currency">CAD</span></p>
-            <p class="print-shipping-info">$12 CA/US &middot; $32 Intl &middot; Free over $90</p>
-            <div class="print-card-actions">
-              <button class="concept-button dark add-to-cart-btn"
-                data-price-id="price_1TqiMA1Ks67NRN3T94t4WoMm"
-                data-name="Hammer Time"
-                data-size="8.5 × 8.5 in"
-                data-price="20"
-                data-img="assets/images/battle-fairies/bf-hammer-time.jpg">Add to Cart</button>
-              <button class="concept-button light buy-btn" data-price="price_1TqiMA1Ks67NRN3T94t4WoMm">Buy Now</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="print-card">
-          <button class="print-card-image lb-trigger" data-src="assets/images/battle-fairies/bf-cat-lady.jpg" data-alt="Cat Lady — Battle Fairies print" aria-label="View Cat Lady full size">
-            <img src="assets/images/battle-fairies/bf-cat-lady.jpg" alt="Cat Lady print">
-            <span class="lb-zoom-hint">&#x26F6;</span>
-          </button>
-          <div class="print-card-body">
-            <h3>Cat Lady</h3>
-            <p class="print-size">8.5 × 8.5 in</p>
-            <p class="print-price">$20 <span class="print-currency">CAD</span></p>
-            <p class="print-shipping-info">$12 CA/US &middot; $32 Intl &middot; Free over $90</p>
-            <div class="print-card-actions">
-              <button class="concept-button dark add-to-cart-btn"
-                data-price-id="price_1TqiMB1Ks67NRN3TAce77AtJ"
-                data-name="Cat Lady"
-                data-size="8.5 × 8.5 in"
-                data-price="20"
-                data-img="assets/images/battle-fairies/bf-cat-lady.jpg">Add to Cart</button>
-              <button class="concept-button light buy-btn" data-price="price_1TqiMB1Ks67NRN3TAce77AtJ">Buy Now</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="print-card">
-          <button class="print-card-image lb-trigger" data-src="assets/images/battle-fairies/bf-samurai.jpg" data-alt="Samurai — Battle Fairies print" aria-label="View Samurai full size">
-            <img src="assets/images/battle-fairies/bf-samurai.jpg" alt="Samurai print">
-            <span class="lb-zoom-hint">&#x26F6;</span>
-          </button>
-          <div class="print-card-body">
-            <h3>Samurai</h3>
-            <p class="print-size">8.5 × 8.5 in</p>
-            <p class="print-price">$20 <span class="print-currency">CAD</span></p>
-            <p class="print-shipping-info">$12 CA/US &middot; $32 Intl &middot; Free over $90</p>
-            <div class="print-card-actions">
-              <button class="concept-button dark add-to-cart-btn"
-                data-price-id="price_1TqiMC1Ks67NRN3T4EweoC45"
-                data-name="Samurai"
-                data-size="8.5 × 8.5 in"
-                data-price="20"
-                data-img="assets/images/battle-fairies/bf-samurai.jpg">Add to Cart</button>
-              <button class="concept-button light buy-btn" data-price="price_1TqiMC1Ks67NRN3T4EweoC45">Buy Now</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="print-card">
-          <button class="print-card-image lb-trigger" data-src="assets/images/battle-fairies/bf-storm-rider.jpg" data-alt="Storm Rider — Battle Fairies print" aria-label="View Storm Rider full size">
-            <img src="assets/images/battle-fairies/bf-storm-rider.jpg" alt="Storm Rider print">
-            <span class="lb-zoom-hint">&#x26F6;</span>
-          </button>
-          <div class="print-card-body">
-            <h3>Storm Rider</h3>
-            <p class="print-size">8.5 × 8.5 in</p>
-            <p class="print-price">$20 <span class="print-currency">CAD</span></p>
-            <p class="print-shipping-info">$12 CA/US &middot; $32 Intl &middot; Free over $90</p>
-            <div class="print-card-actions">
-              <button class="concept-button dark add-to-cart-btn"
-                data-price-id="price_1TqiMC1Ks67NRN3TvRUOc7G5"
-                data-name="Storm Rider"
-                data-size="8.5 × 8.5 in"
-                data-price="20"
-                data-img="assets/images/battle-fairies/bf-storm-rider.jpg">Add to Cart</button>
-              <button class="concept-button light buy-btn" data-price="price_1TqiMC1Ks67NRN3TvRUOc7G5">Buy Now</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="print-card">
-          <button class="print-card-image lb-trigger" data-src="assets/images/battle-fairies/bf-battle-dragon.jpg" data-alt="Battle Dragon — Battle Fairies print" aria-label="View Battle Dragon full size">
-            <img src="assets/images/battle-fairies/bf-battle-dragon.jpg" alt="Battle Dragon print">
-            <span class="lb-zoom-hint">&#x26F6;</span>
-          </button>
-          <div class="print-card-body">
-            <h3>Battle Dragon</h3>
-            <p class="print-size">8.5 × 8.5 in</p>
-            <p class="print-price">$20 <span class="print-currency">CAD</span></p>
-            <p class="print-shipping-info">$12 CA/US &middot; $32 Intl &middot; Free over $90</p>
-            <div class="print-card-actions">
-              <button class="concept-button dark add-to-cart-btn"
-                data-price-id="price_1TqiMD1Ks67NRN3TPyj4REw8"
-                data-name="Battle Dragon"
-                data-size="8.5 × 8.5 in"
-                data-price="20"
-                data-img="assets/images/battle-fairies/bf-battle-dragon.jpg">Add to Cart</button>
-              <button class="concept-button light buy-btn" data-price="price_1TqiMD1Ks67NRN3TPyj4REw8">Buy Now</button>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Bundle -->
-      <div class="bundle-card">
-        <div class="bundle-card-copy">
-          <p class="panel-kicker">Full Collection</p>
-          <h3>The Complete Set — All 6 Prints</h3>
-          <p>One of every fairy. Collect the whole squad.</p>
-        </div>
-        <div class="bundle-card-action">
-          <p class="bundle-price">$100 <span class="print-currency">CAD</span> <span class="bundle-savings">Get 1 free</span></p>
-          <button class="concept-button dark buy-btn" data-price="price_1TqiMD1Ks67NRN3To7BuQ8J8">Buy the Set</button>
-        </div>
-      </div>
-
-      <!-- Shipping note -->
-      <p class="shipping-note">
-        Shipping: $12 CAD within Canada &amp; USA &middot; $32 CAD international &middot; Free on orders over $90 CAD
-      </p>
-    </section>
-
-    <!-- COMMISSIONS -->
-    <section id="commissions" class="revamp-commissions">
-      <div class="commissions-inner">
-        <p class="panel-kicker">Commissions</p>
-        <h2>Custom Work</h2>
-        <p>Illustration, concept work, cover art, and custom pieces. The commissions list is currently closed — sign up below to be notified when it reopens.</p>
-        <form
-          class="commissions-signup"
-          action="https://formsubmit.co/secondedgeblades@gmail.com"
-          method="POST"
-        >
-          <input type="hidden" name="_subject" value="TPS commissions notification signup">
-          <input type="hidden" name="_next" value="https://thepigletssatchel.ca/thanks-newsletter.html">
-          <input type="hidden" name="_template" value="table">
-          <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;">
-          <input type="email" name="email" placeholder="your email address" required>
-          <button type="submit" class="concept-button dark">Notify Me</button>
-        </form>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- FOOTER -->
-  <footer id="footer-contact" class="revamp-footer">
-    <div class="revamp-footer-inner">
-
-      <div class="footer-brand-block">
-        <img src="assets/images/logo-v3.png" alt="The Piglet's Satchel logo">
-        <div>
-          <p class="footer-studio-name">The Piglet's Satchel</p>
-          <p class="footer-studio-sub">An art studio</p>
-        </div>
-      </div>
-
-      <nav class="footer-anchor-nav" aria-label="Footer navigation">
-        <a href="#worlds">Worlds</a>
-        <a href="#shop">Shop</a>
-        <a href="#commissions">Commissions</a>
-        <a href="about.html">About</a>
-        <a href="mailto:secondedgeblades@gmail.com?subject=The%20Piglet%27s%20Satchel">Contact</a>
-      </nav>
-
-      <div class="footer-socials-block">
-        <p class="footer-socials-label">Find the studio</p>
-        <div class="footer-socials-icons">
-          <!-- Instagram -->
-          <a href="https://www.instagram.com/thepigletssatchel/" target="_blank" rel="noopener" aria-label="Instagram">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-          </a>
-          <!-- YouTube -->
-          <a href="https://www.youtube.com/channel/UCoem17n8G0htUS-azRIpjow" target="_blank" rel="noopener" aria-label="YouTube">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3V9z"/></svg>
-          </a>
-          <!-- Tumblr -->
-          <a href="https://thepigletssatchel.tumblr.com" target="_blank" rel="noopener" aria-label="Tumblr">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 3v4c0 2.2-1.8 4-4 4h0v3h3v4.5A2.5 2.5 0 0 0 10.5 21H16v-3h-3a1 1 0 0 1-1-1V14h4v-3h-4V3H9z"/></svg>
-          </a>
-          <!-- Etsy -->
-          <a href="https://www.etsy.com/shop/ThePigletsSatchel" target="_blank" rel="noopener" aria-label="Etsy">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 4h12M8 4v16M8 12h9M8 20h12"/></svg>
-          </a>
-          <!-- Email -->
-          <a href="mailto:secondedgeblades@gmail.com?subject=The%20Piglet%27s%20Satchel%20Inquiry" aria-label="Email">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
-          </a>
-        </div>
-      </div>
-
+    <div class="world-image">
+      <img src="assets/images/battle-fairies/bf-cat-lady.jpg" alt="Battle Fairies — Cat Lady" class="lb-trigger" data-src="assets/images/battle-fairies/bf-cat-lady.jpg" data-alt="Battle Fairies — Cat Lady" style="cursor:zoom-in;">
     </div>
+  </article>
 
-    <div class="footer-bottom-strip">
-      <span>&copy; 2026 The Piglet's Satchel. All rights reserved.</span>
-      <span>
-        <a href="terms.html">Terms</a>
-        &middot;
-        <a href="privacy.html">Privacy</a>
-      </span>
+  <!-- 2: The Unknown Familiar — image left, text right -->
+  <article class="world-entry world-entry--flip">
+    <div class="world-text">
+      <p class="world-label">The Unknown Familiar &nbsp;·&nbsp; Watch</p>
+      <h2 class="world-title">The Unknown Familiar</h2>
+      <p class="world-desc">A young woman reconnecting with an old and unusual friend.</p>
+      <a href="https://www.youtube.com/channel/UCoem17n8G0htUS-azRIpjow" class="world-link" target="_blank" rel="noopener">Watch on YouTube →</a>
     </div>
-  </footer>
+    <div class="world-image">
+      <img src="assets/images/unknown-familiar/seen.jpg" alt="The Unknown Familiar — Seen" class="lb-trigger" data-src="assets/images/unknown-familiar/seen.jpg" data-alt="The Unknown Familiar — Seen" style="cursor:zoom-in;">
+    </div>
+  </article>
 
-</div>
+  <!-- 3: The Jibbletts — text left, image right -->
+  <article class="world-entry">
+    <div class="world-text">
+      <p class="world-label">The Jibbletts &nbsp;·&nbsp; Look</p>
+      <h2 class="world-title">The Jibbletts</h2>
+      <p class="world-desc">Small, fluffy, and only for very, VERY patient people.</p>
+      <a href="https://www.instagram.com/thepigletssatchel/" class="world-link" target="_blank" rel="noopener">Follow on Instagram →</a>
+    </div>
+    <div class="world-image">
+      <img src="assets/images/jibbletts/outside-time.jpg" alt="The Jibbletts — Outside Time" class="lb-trigger" data-src="assets/images/jibbletts/outside-time.jpg" data-alt="The Jibbletts — Outside Time" style="cursor:zoom-in;">
+    </div>
+  </article>
 
-<!-- CART BACKDROP -->
-<div id="cart-backdrop" class="cart-backdrop" hidden></div>
+  <!-- 4: The Soft Dark — image left, text right -->
+  <article class="world-entry world-entry--flip">
+    <div class="world-text">
+      <p class="world-label">The Soft Dark &nbsp;·&nbsp; Look</p>
+      <h2 class="world-title">The Soft Dark</h2>
+      <p class="world-desc">Creature portraits from somewhere between the known and the not.</p>
+      <a href="projects/softdark.html" class="world-link">Explore →</a>
+    </div>
+    <div class="world-image">
+      <img src="assets/images/softdark-cast.webp" alt="The Soft Dark — creature cast" class="lb-trigger" data-src="assets/images/softdark-cast.webp" data-alt="The Soft Dark — creature cast" style="cursor:zoom-in;">
+    </div>
+  </article>
 
-<!-- CART DRAWER -->
-<div id="cart-drawer" class="cart-drawer" role="dialog" aria-label="Shopping cart" aria-modal="true">
-  <div class="cart-drawer-header">
-    <h2 class="cart-drawer-title">Your Cart</h2>
-    <button id="cart-close" class="cart-close-btn lb-close" aria-label="Close cart">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-    </button>
+  <!-- 5: Tales from the Middle — text left, image right -->
+  <article class="world-entry">
+    <div class="world-text">
+      <p class="world-label">Tales from the Middle &nbsp;·&nbsp; Look</p>
+      <h2 class="world-title">Tales from the Middle</h2>
+      <p class="world-desc">Things that matter, things that bother me, things I just wanted to make.</p>
+      <a href="projects/tales.html" class="world-link">Explore →</a>
+    </div>
+    <div class="world-image">
+      <img src="assets/images/neighborly-audit.webp" alt="Tales from the Middle" class="lb-trigger" data-src="assets/images/neighborly-audit.webp" data-alt="Tales from the Middle" style="cursor:zoom-in;">
+    </div>
+  </article>
+
+</main>
+
+<!-- ARCHIVE -->
+<section class="archive-section">
+  <hr class="archive-rule">
+  <p class="archive-heading">Archive</p>
+  <div class="archive-grid">
+    <div class="archive-card">
+      <img src="assets/images/ruby-cover.jpg" alt="Ruby &amp; the Garden Guardian">
+      <span class="archive-badge">Sold Out</span>
+      <p class="archive-card-name">Ruby &amp; the Garden Guardian</p>
+    </div>
+    <div class="archive-card">
+      <img src="assets/images/seb-hero.jpg" alt="Second Edge Blades">
+      <span class="archive-badge">On Hold</span>
+      <p class="archive-card-name">Second Edge Blades</p>
+    </div>
   </div>
+</section>
 
-  <div id="cart-empty" class="cart-empty">
-    <p>Your cart is empty.</p>
-    <a href="#shop" id="cart-browse-link" class="inline-link" onclick="closeCart()">Browse prints &rarr;</a>
-  </div>
-
-  <div id="cart-item-list" class="cart-item-list"></div>
-
-  <div id="cart-footer" class="cart-footer" hidden>
-    <div class="shipping-progress-wrap">
-      <div class="shipping-progress-track">
-        <div id="shipping-progress-bar" class="shipping-progress-bar" style="width:0%"></div>
-      </div>
-      <p id="shipping-progress-label" class="shipping-progress-label">Add $90 more for free shipping</p>
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="footer-brand">The Piglet's Satchel</span>
+    <form class="footer-newsletter" action="https://formsubmit.co/secondedgeblades@gmail.com" method="POST">
+      <input type="email" name="email" placeholder="Email for studio updates" autocomplete="email">
+      <button type="submit">Subscribe</button>
+    </form>
+    <div class="footer-socials">
+      <a href="https://www.instagram.com/thepigletssatchel/" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a href="https://www.youtube.com/channel/UCoem17n8G0htUS-azRIpjow" target="_blank" rel="noopener" aria-label="YouTube">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3V9z"/></svg>
+      </a>
+      <a href="https://www.etsy.com/shop/ThePigletsSatchel" target="_blank" rel="noopener" aria-label="Etsy">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 4h12M8 4v16M8 12h9M8 20h12"/></svg>
+      </a>
     </div>
-
-    <div class="cart-subtotal-row">
-      <span>Subtotal</span>
-      <span id="cart-subtotal">$0 CAD</span>
-    </div>
-    <p class="cart-shipping-note">Shipping calculated at checkout based on your address</p>
-
-    <button id="cart-checkout-btn" class="concept-button dark cart-checkout-btn">Checkout</button>
-    <p id="cart-error" class="cart-error" hidden></p>
   </div>
-</div>
-
-<!-- CHECKOUT MODAL -->
-<div id="checkout-modal" class="co-overlay" hidden>
-  <div class="co-backdrop" id="co-backdrop"></div>
-  <div class="co-panel">
-    <button id="co-close" class="co-close lb-close" aria-label="Close checkout">
-      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-    </button>
-    <div id="co-loading" class="co-loading">
-      <div class="co-spinner"></div>
-      <p>Loading secure checkout&hellip;</p>
-    </div>
-    <div id="checkout"></div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 The Piglet's Satchel. All rights reserved.</span>
+    <span><a href="terms.html">Terms</a> &middot; <a href="privacy.html">Privacy</a></span>
   </div>
-</div>
+</footer>
 
 <!-- LIGHTBOX -->
 <div id="lightbox" class="lb-overlay" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
@@ -510,79 +172,6 @@
   menuToggle.addEventListener('click', function () {
     const isHidden = mobileMenu.classList.toggle('hidden');
     menuToggle.setAttribute('aria-expanded', String(!isHidden));
-  });
-
-  // Embedded checkout
-  const STRIPE_PK = 'pk_live_51Syk8A1Ks67NRN3TO6gdeUt2fTG1bnMpJZxhfw8SgB3HBhNrcmnIsddCngJO8Eo366BW2sFuYceh7tJ8y6QlKDrR00jZNMU6su';
-  window.STRIPE_PK = STRIPE_PK;
-  const stripe = Stripe(STRIPE_PK);
-  let checkoutInstance = null;
-
-  const coModal     = document.getElementById('checkout-modal');
-  const coClose     = document.getElementById('co-close');
-  const coBackdrop  = document.getElementById('co-backdrop');
-  const coLoading   = document.getElementById('co-loading');
-  const coContainer = document.getElementById('checkout');
-
-  function clearEl(el) {
-    while (el.firstChild) el.removeChild(el.firstChild);
-  }
-
-  function resetLoader() {
-    clearEl(coLoading);
-    const spin = document.createElement('div');
-    spin.className = 'co-spinner';
-    const txt = document.createElement('p');
-    txt.textContent = 'Loading secure checkout…';
-    coLoading.appendChild(spin);
-    coLoading.appendChild(txt);
-  }
-
-  async function openCheckout(priceId) {
-    coModal.hidden = false;
-    coLoading.hidden = false;
-    clearEl(coContainer);
-    document.body.style.overflow = 'hidden';
-
-    try {
-      const res = await fetch('/api/checkout', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ priceId }),
-      });
-      const data = await res.json();
-      if (data.error) throw new Error(data.error);
-
-      coLoading.hidden = true;
-      checkoutInstance = await stripe.initEmbeddedCheckout({ clientSecret: data.clientSecret });
-      checkoutInstance.mount('#checkout');
-    } catch (err) {
-      clearEl(coLoading);
-      const msg = document.createElement('p');
-      msg.textContent = 'Something went wrong. Please try again.';
-      msg.style.cssText = 'color:#c0392b;padding:2rem;text-align:center;';
-      coLoading.appendChild(msg);
-      console.error(err);
-    }
-  }
-
-  function closeCheckout() {
-    coModal.hidden = true;
-    document.body.style.overflow = '';
-    if (checkoutInstance) { checkoutInstance.destroy(); checkoutInstance = null; }
-    clearEl(coContainer);
-    coLoading.hidden = false;
-    resetLoader();
-  }
-
-  document.querySelectorAll('.buy-btn').forEach(function (btn) {
-    btn.addEventListener('click', function () { openCheckout(btn.dataset.price); });
-  });
-
-  coClose.addEventListener('click', closeCheckout);
-  coBackdrop.addEventListener('click', closeCheckout);
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !coModal.hidden) closeCheckout();
   });
 
   // Lightbox
@@ -608,18 +197,16 @@
   document.querySelectorAll('.lb-trigger').forEach(function(el) {
     el.addEventListener('click', function(e) {
       e.preventDefault();
-      openLightbox(el.dataset.src, el.dataset.alt);
+      openLightbox(el.dataset.src || el.querySelector('img')?.src, el.dataset.alt || el.querySelector('img')?.alt);
     });
   });
 
   lbClose.addEventListener('click', closeLightbox);
   lbBackdrop.addEventListener('click', closeLightbox);
-
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape' && !lb.hidden) closeLightbox();
   });
 </script>
-<script src="assets/js/cart.js?v=2"></script>
-<script src="assets/js/shop.js?v=2"></script>
+
 </body>
 </html>
