@@ -442,6 +442,11 @@ img { display: block; max-width: 100%; }
   flex-direction: column;
   border-left: 1px solid var(--border);
   overflow-y: auto;
+  transform: translateX(100%);
+  transition: transform 0.25s ease;
+}
+.cart-drawer.open {
+  transform: translateX(0);
 }
 
 .cart-drawer-header {
