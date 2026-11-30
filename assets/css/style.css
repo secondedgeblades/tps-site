@@ -210,9 +210,15 @@ img { display: block; max-width: 100%; }
   border-bottom: 1px solid var(--ink);
   padding-bottom: 2px;
   transition: opacity 0.15s;
-  align-self: flex-start;
 }
 .world-link:hover { opacity: 0.55; }
+
+.world-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-self: flex-start;
+}
 
 .world-image {
   flex: 1;
