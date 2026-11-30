@@ -179,7 +179,7 @@ img { display: block; max-width: 100%; }
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
-  margin: 0 0 10px;
+  margin: 0 0 8px;
 }
 
 .world-title {
@@ -187,7 +187,7 @@ img { display: block; max-width: 100%; }
   font-weight: 300;
   font-size: 2.2rem;
   color: var(--ink);
-  margin: 0 0 10px;
+  margin: 0 0 8px;
 }
 
 .world-desc {
@@ -195,7 +195,7 @@ img { display: block; max-width: 100%; }
   font-weight: 300;
   font-size: 0.82rem;
   color: var(--muted);
-  margin: 0 0 20px;
+  margin: 0 0 24px;
   line-height: 1.65;
 }
 
@@ -216,7 +216,7 @@ img { display: block; max-width: 100%; }
 .world-links {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   align-self: flex-start;
 }
 
@@ -225,12 +225,12 @@ img { display: block; max-width: 100%; }
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 12px;
+  padding: 16px;
   overflow: hidden;
 }
 .world-image img {
   max-width: 100%;
-  max-height: 316px;
+  max-height: 320px;
   width: auto;
   height: auto;
   object-fit: contain;
@@ -238,12 +238,12 @@ img { display: block; max-width: 100%; }
 }
 
 /* ===== ARCHIVE ===== */
-.archive-section { padding: 56px 0 72px; }
+.archive-section { padding: 64px 0 80px; }
 
 .archive-rule {
   border: none;
   border-top: 1px solid var(--border);
-  margin: 0 0 36px;
+  margin: 0 0 32px;
 }
 
 .archive-heading {
@@ -254,7 +254,7 @@ img { display: block; max-width: 100%; }
   text-transform: uppercase;
   color: var(--muted);
   text-align: center;
-  margin: 0 0 36px;
+  margin: 0 0 32px;
 }
 
 .archive-grid {
@@ -270,7 +270,7 @@ img { display: block; max-width: 100%; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   text-align: center;
 }
 
@@ -302,11 +302,11 @@ img { display: block; max-width: 100%; }
 
 /* ===== SHOP PAGE ===== */
 .shop-page-heading {
-  padding: 72px 40px 56px;
+  padding: 64px 40px 48px;
   border-bottom: 1px solid var(--border);
 }
 
-.shop-page-heading h1 { font-size: 2.4rem; margin-bottom: 10px; }
+.shop-page-heading h1 { font-size: 2.4rem; margin-bottom: 8px; }
 
 .shop-page-heading p {
   font-family: 'DM Sans', sans-serif;
@@ -678,7 +678,7 @@ img { display: block; max-width: 100%; }
 .about-page {
   max-width: 640px;
   margin: 0 auto;
-  padding: 72px 40px 96px;
+  padding: 64px 40px 96px;
 }
 
 .about-page h1 { font-size: 2.4rem; margin-bottom: 40px; }
@@ -718,12 +718,12 @@ img { display: block; max-width: 100%; }
 .project-page {
   max-width: 900px;
   margin: 0 auto;
-  padding: 56px 40px 96px;
+  padding: 64px 40px 96px;
 }
 
 .project-page h1 {
   font-size: 2.6rem;
-  margin-bottom: 16px;
+  margin-bottom: 48px;
 }
 
 .project-page .project-desc {
@@ -738,12 +738,12 @@ img { display: block; max-width: 100%; }
 .project-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 2px;
-  background: var(--border);
+  gap: 16px;
   margin-bottom: 64px;
 }
 
 .project-grid-item {
+  aspect-ratio: 1;
   background: var(--bg);
   overflow: hidden;
   cursor: pointer;
@@ -751,7 +751,7 @@ img { display: block; max-width: 100%; }
 
 .project-grid-item img {
   width: 100%;
-  height: auto;
+  height: 100%;
   object-fit: contain;
   display: block;
   transition: opacity 0.2s;
@@ -761,12 +761,12 @@ img { display: block; max-width: 100%; }
 /* ===== TALES PAGE ===== */
 .tales-main { padding-bottom: 0; }
 
-.tales-header { margin-bottom: 56px; }
+.tales-header { margin-bottom: 48px; }
 
 .tales-piece {
-  margin-bottom: 56px;
+  margin-bottom: 64px;
   border-top: 1px solid var(--border);
-  padding-top: 40px;
+  padding-top: 48px;
 }
 .tales-piece img { width: 100%; height: auto; margin-bottom: 20px; }
 .tales-piece h2 { font-size: 1.6rem; margin-bottom: 8px; }
@@ -814,7 +814,7 @@ img { display: block; max-width: 100%; }
 /* ===== FOOTER ===== */
 .site-footer {
   border-top: 1px solid var(--border);
-  padding: 40px 40px 0;
+  padding: 48px 40px 0;
 }
 
 .footer-inner {
@@ -931,7 +931,7 @@ img { display: block; max-width: 100%; }
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
-  margin: 0 0 6px;
+  margin: 0 0 8px;
 }
 
 .bundle-price {
@@ -961,7 +961,7 @@ img { display: block; max-width: 100%; }
 
 /* ===== SHOP-RENDER JS OUTPUT ===== */
 .shop-catalog-section {
-  padding: 56px 40px 72px;
+  padding: 64px 40px 80px;
   border-top: 1px solid var(--border);
 }
 .shop-catalog-section h2 {
