@@ -31,6 +31,8 @@ img { display: block; max-width: 100%; }
 
 /* JS-toggled class — must stay */
 .hidden { display: none !important; }
+/* HTML hidden attribute must win over CSS display rules */
+[hidden] { display: none !important; }
 
 /* ===== NAV ===== */
 .site-nav {
