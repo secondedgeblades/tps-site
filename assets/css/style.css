@@ -992,6 +992,7 @@ img { display: block; max-width: 100%; }
 
 @media (max-width: 480px) {
   .world-title { font-size: 1.75rem; }
+  .archive-grid { grid-template-columns: 1fr; }
   .project-grid { grid-template-columns: 1fr; }
   #shop-catalog-grid { grid-template-columns: 1fr; }
 }
