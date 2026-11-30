@@ -752,6 +752,59 @@ img { display: block; max-width: 100%; }
 }
 .project-grid-item:hover img { opacity: 0.85; }
 
+/* ===== TALES PAGE ===== */
+.tales-main { padding-bottom: 0; }
+
+.tales-header { margin-bottom: 56px; }
+
+.tales-piece {
+  margin-bottom: 56px;
+  border-top: 1px solid var(--border);
+  padding-top: 40px;
+}
+.tales-piece img { width: 100%; height: auto; margin-bottom: 20px; }
+.tales-piece h2 { font-size: 1.6rem; margin-bottom: 8px; }
+.tales-piece-meta {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin: 0 0 12px;
+}
+.tales-piece-link {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 2px;
+}
+.tales-note, .tales-edition-note {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 0 0 8px;
+  line-height: 1.6;
+}
+
+.project-shop-shelf {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 40px 72px;
+}
+.project-shop-shelf h2 { font-size: 1.1rem; margin-bottom: 16px; font-weight: 300; }
+.project-shop-shelf p { font-size: 0.85rem; color: var(--muted); margin-bottom: 24px; }
+.project-shop-link {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 2px;
+  display: inline-block;
+  margin-top: 24px;
+}
+
 /* ===== FOOTER ===== */
 .site-footer {
   border-top: 1px solid var(--border);
