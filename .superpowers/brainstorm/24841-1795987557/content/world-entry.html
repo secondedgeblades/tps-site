@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>World Entry Layout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;1,6..72,300&family=DM+Sans:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+  <script src="/helper.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'DM Sans', sans-serif; background: #eeecea; color: #111; padding: 32px 24px; }
+    h2 { font-size: 1.1rem; font-weight: 400; margin-bottom: 6px; }
+    .subtitle { font-size: 0.85rem; color: #666; margin-bottom: 28px; }
+
+    .options-wrap { display: flex; flex-direction: column; gap: 24px; }
+
+    .option-block {
+      border: 2px solid transparent;
+      border-radius: 4px;
+      overflow: hidden;
+      cursor: pointer;
+      background: #fff;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .option-block:hover { border-color: #bbb; }
+    .option-block.selected { border-color: #111; box-shadow: 0 0 0 1px #111; }
+
+    .preview { background: #fff; padding: 24px 28px; border-bottom: 1px solid #f0f0f0; }
+
+    /* Option A: Full-width image, text below */
+    .layout-a .img-full {
+      width: 100%;
+      height: 160px;
+      background: linear-gradient(135deg, #c8c0b6 0%, #a09890 100%);
+      margin-bottom: 16px;
+    }
+    .layout-a .label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #bbb;
+      margin-bottom: 6px;
+    }
+    .layout-a .title {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.8rem;
+      font-weight: 300;
+      color: #111;
+      margin-bottom: 6px;
+    }
+    .layout-a .desc {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 300;
+      color: #999;
+      margin-bottom: 10px;
+    }
+    .layout-a .link {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #111;
+      border-bottom: 1px solid #111;
+      padding-bottom: 1px;
+    }
+
+    /* Option B: Image right, text left — 60/40 split */
+    .layout-b .row {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .layout-b .text-col { flex: 1; }
+    .layout-b .img-col {
+      width: 42%;
+      height: 160px;
+      background: linear-gradient(135deg, #c8c0b6 0%, #a09890 100%);
+      flex-shrink: 0;
+    }
+    .layout-b .label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #bbb;
+      margin-bottom: 8px;
+    }
+    .layout-b .title {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.8rem;
+      font-weight: 300;
+      line-height: 1.0;
+      color: #111;
+      margin-bottom: 8px;
+    }
+    .layout-b .desc {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 300;
+      color: #999;
+      margin-bottom: 12px;
+    }
+    .layout-b .link {
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #111;
+      border-bottom: 1px solid #111;
+      padding-bottom: 1px;
+    }
+
+    /* Option C: Tall image, text overlaid at bottom */
+    .layout-c .img-tall {
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(160deg, #b0a89e 0%, #787068 100%);
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+    }
+    .layout-c .overlay {
+      width: 100%;
+      padding: 18px 20px;
+      background: linear-gradient(to top, rgba(10,10,10,0.72) 0%, rgba(10,10,10,0) 100%);
+    }
+    .layout-c .label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 4px;
+    }
+    .layout-c .title {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.6rem;
+      font-weight: 300;
+      color: #fff;
+      margin-bottom: 3px;
+    }
+    .layout-c .desc {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.65);
+    }
+
+    .meta { padding: 12px 18px 14px; }
+    .meta h3 {
+      font-size: 0.8rem; font-weight: 500;
+      margin-bottom: 3px; color: #111;
+      letter-spacing: 0.03em; text-transform: uppercase;
+      display: inline;
+    }
+    .meta p { font-size: 0.75rem; color: #777; line-height: 1.4; margin-top: 5px; }
+
+    .letter {
+      display: inline-block;
+      width: 20px; height: 20px;
+      background: #111; color: #fff;
+      font-size: 0.6rem; font-weight: 600;
+      text-align: center; line-height: 20px;
+      border-radius: 2px;
+      margin-right: 8px;
+      font-family: sans-serif;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+
+<h2>How does each world get presented?</h2>
+<p class="subtitle">This repeats for each IP as you scroll down the homepage.</p>
+
+<div class="options-wrap">
+
+  <div class="option-block" data-choice="a" onclick="toggleSelect(this)">
+    <div class="preview layout-a">
+      <div class="img-full"></div>
+      <div class="label">The Soft Dark &nbsp;·&nbsp; Look</div>
+      <div class="title">The Soft Dark</div>
+      <div class="desc">Creature portraits from somewhere between the known and the not.</div>
+      <span class="link">Explore →</span>
+    </div>
+    <div class="meta">
+      <span class="letter">A</span><h3>Full-width image, text below</h3>
+      <p>Image bleeds edge-to-edge. Title and description underneath, flush left. Clean. The image is uncompromised — no text competing with it. Standard Faso pattern.</p>
+    </div>
+  </div>
+
+  <div class="option-block" data-choice="b" onclick="toggleSelect(this)">
+    <div class="preview layout-b">
+      <div class="row">
+        <div class="text-col">
+          <div class="label">The Soft Dark &nbsp;·&nbsp; Look</div>
+          <div class="title">The Soft Dark</div>
+          <div class="desc">Creature portraits from somewhere between the known and the not.</div>
+          <span class="link">Explore →</span>
+        </div>
+        <div class="img-col"></div>
+      </div>
+    </div>
+    <div class="meta">
+      <span class="letter">B</span><h3>Text left, image right</h3>
+      <p>Editorial split. Each world alternates (text left / text right) as you scroll. Feels like a magazine spread. More reading, more intention — but each IP has space to breathe.</p>
+    </div>
+  </div>
+
+  <div class="option-block" data-choice="c" onclick="toggleSelect(this)">
+    <div class="preview layout-c">
+      <div class="img-tall">
+        <div class="overlay">
+          <div class="label">The Soft Dark &nbsp;·&nbsp; Look</div>
+          <div class="title">The Soft Dark</div>
+          <div class="desc">Creature portraits from somewhere between the known and the not.</div>
+        </div>
+      </div>
+    </div>
+    <div class="meta">
+      <span class="letter">C</span><h3>Text over image</h3>
+      <p>Tall image, title and description overlaid at the bottom with a gradient. Very cinematic. The art takes the most space — but needs images that work with text on top of them. Riskier.</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function toggleSelect(el) {
+  document.querySelectorAll('.option-block').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  const choice = el.dataset.choice;
+  const label = el.querySelector('h3').textContent.trim();
+  if (window.recordChoice) window.recordChoice(choice, label);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nav</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;1,6..72,300&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+  <script src="/helper.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'DM Sans', sans-serif; background: #f0f0ee; color: #111; padding: 32px 24px; }
+    h2 { font-size: 1.1rem; font-weight: 400; margin-bottom: 6px; }
+    .subtitle { font-size: 0.85rem; color: #666; margin-bottom: 28px; }
+
+    .cards { display: flex; flex-direction: column; gap: 16px; }
+
+    .card {
+      background: #fff;
+      border: 2px solid transparent;
+      border-radius: 4px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .card:hover { border-color: #bbb; }
+    .card.selected { border-color: #111; box-shadow: 0 0 0 1px #111; }
+
+    .nav-preview {
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    /* Nav A: name left, text links right */
+    .nav-a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      background: #fff;
+    }
+    .nav-a .brand { font-family: 'DM Sans', sans-serif; font-size: 0.75rem; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; color: #111; }
+    .nav-a .links { display: flex; gap: 20px; }
+    .nav-a .links a { font-family: 'DM Sans', sans-serif; font-size: 0.72rem; font-weight: 300; letter-spacing: 0.05em; text-transform: uppercase; color: #999; text-decoration: none; }
+
+    /* Nav B: name left, single word links right, with cart dot */
+    .nav-b {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px;
+      background: #fff;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .nav-b .brand { font-family: 'Newsreader', Georgia, serif; font-size: 1rem; font-weight: 300; font-style: italic; color: #111; }
+    .nav-b .links { display: flex; gap: 22px; align-items: center; }
+    .nav-b .links a { font-family: 'DM Sans', sans-serif; font-size: 0.7rem; font-weight: 300; letter-spacing: 0.04em; color: #aaa; text-decoration: none; }
+    .nav-b .dot { width: 6px; height: 6px; border-radius: 50%; background: #111; }
+
+    /* Nav C: nothing but the studio name, centered */
+    .nav-c {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: #fff;
+    }
+    .nav-c .brand { font-family: 'DM Sans', sans-serif; font-size: 0.72rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: #111; }
+
+    .card-body { padding: 12px 18px 14px; }
+    .card-body h3 { font-size: 0.8rem; font-weight: 500; margin-bottom: 3px; color: #111; letter-spacing: 0.03em; text-transform: uppercase; }
+    .card-body p { font-size: 0.75rem; color: #777; line-height: 1.4; }
+
+    .letter {
+      display: inline-block;
+      width: 20px; height: 20px;
+      background: #111; color: #fff;
+      font-size: 0.6rem; font-weight: 600;
+      text-align: center; line-height: 20px;
+      border-radius: 2px;
+      margin-right: 10px;
+      font-family: sans-serif;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Navigation</h2>
+<p class="subtitle">How much does the nav do?</p>
+
+<div class="cards">
+
+  <div class="card" data-choice="nav-a" onclick="toggleSelect(this)">
+    <div class="nav-preview">
+      <div class="nav-a">
+        <span class="brand">The Piglet's Satchel</span>
+        <div class="links">
+          <a href="#">Worlds</a>
+          <a href="#">Shop</a>
+          <a href="#">About</a>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="letter">A</span>
+      <h3 style="display:inline">All caps, all DM Sans</h3>
+      <p style="margin-top:6px">Studio name and 3 links, all small caps/uppercase. Cleanest. Very Faso-adjacent. No cart icon on mobile, just links in a drawer.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="nav-b" onclick="toggleSelect(this)">
+    <div class="nav-preview">
+      <div class="nav-b">
+        <span class="brand">The Piglet's Satchel</span>
+        <div class="links">
+          <a href="#">Worlds</a>
+          <a href="#">Shop</a>
+          <a href="#">About</a>
+          <span class="dot"></span>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="letter">B</span>
+      <h3 style="display:inline">Italic serif name, sans links</h3>
+      <p style="margin-top:6px">Studio name in italic Newsreader, links in light DM Sans. The mix from the type direction (C) applied to the nav itself. Slightly warmer.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="nav-c" onclick="toggleSelect(this)">
+    <div class="nav-preview">
+      <div class="nav-c">
+        <span class="brand">The Piglet's Satchel</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="letter">C</span>
+      <h3 style="display:inline">Name only</h3>
+      <p style="margin-top:6px">No nav links at all above the fold. Navigation happens through the content itself — click a world, find the shop inside it. Very minimal. Only works if the site is essentially one page.</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function toggleSelect(el) {
+  document.querySelectorAll('.card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  const choice = el.dataset.choice;
+  const label = el.querySelector('h3').textContent.trim();
+  if (window.recordChoice) window.recordChoice(choice, label);
+}
+</script>
+</body>
+</html>

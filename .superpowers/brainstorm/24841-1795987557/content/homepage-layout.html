@@ -1,0 +1,62 @@
+<h2>Homepage structure</h2>
+<p class="subtitle">The current site has a hero + world cards layout. What should the new one lead with?</p>
+
+<div class="cards">
+
+  <div class="card" data-choice="gallery-first" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#fff;padding:16px;border:1px solid #e5e5e5;">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <div style="width:calc(50% - 3px);aspect-ratio:1;background:#d1cbc3;"></div>
+        <div style="width:calc(50% - 3px);aspect-ratio:1;background:#b8b0a6;"></div>
+        <div style="width:calc(50% - 3px);aspect-ratio:1;background:#c5bdb4;"></div>
+        <div style="width:calc(50% - 3px);aspect-ratio:1;background:#a89e94;"></div>
+      </div>
+      <div style="margin-top:10px;height:8px;background:#222;width:60%;border-radius:2px;"></div>
+      <div style="margin-top:5px;height:6px;background:#ccc;width:40%;border-radius:2px;"></div>
+    </div>
+    <div class="card-body">
+      <h3>Gallery First</h3>
+      <p>Art grid is the entire homepage. No hero text, no intro copy. The work speaks. Studio name in the nav, nothing else above the fold. Very Faso.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="featured-then-grid" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#fff;padding:16px;border:1px solid #e5e5e5;">
+      <div style="height:90px;background:#c5bdb4;margin-bottom:8px;"></div>
+      <div style="height:7px;background:#222;width:55%;border-radius:2px;margin-bottom:5px;"></div>
+      <div style="height:5px;background:#ccc;width:35%;border-radius:2px;margin-bottom:10px;"></div>
+      <div style="display:flex;gap:6px;">
+        <div style="flex:1;aspect-ratio:1;background:#d1cbc3;"></div>
+        <div style="flex:1;aspect-ratio:1;background:#b8b0a6;"></div>
+        <div style="flex:1;aspect-ratio:1;background:#a89e94;"></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>Featured + Grid</h3>
+      <p>One large piece at the top (rotating or pinned), small title beneath it, then a tighter grid of worlds below. Some personality above the fold without much text.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="worlds-editorial" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#fff;padding:16px;border:1px solid #e5e5e5;">
+      <div style="height:7px;background:#222;width:70%;border-radius:2px;margin-bottom:4px;"></div>
+      <div style="height:5px;background:#ccc;width:45%;border-radius:2px;margin-bottom:10px;"></div>
+      <div style="display:flex;gap:6px;margin-bottom:6px;">
+        <div style="width:55%;height:80px;background:#c5bdb4;"></div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:6px;">
+          <div style="flex:1;background:#d1cbc3;"></div>
+          <div style="flex:1;background:#b8b0a6;"></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <div style="flex:1;height:50px;background:#a89e94;"></div>
+        <div style="flex:1;height:50px;background:#bdb5aa;"></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>Worlds Editorial</h3>
+      <p>Each IP gets a full-width moment — large image, name, one-line description, link. Magazine-style stacking. Slower scroll but more atmospheric.</p>
+    </div>
+  </div>
+
+</div>

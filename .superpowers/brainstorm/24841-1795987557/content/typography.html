@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Typography Direction</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=DM+Sans:ital,wght@0,300;0,400;1,300&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+  <script src="/helper.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: sans-serif; background: #f7f7f5; color: #111; padding: 32px 24px; }
+    h2 { font-size: 1.1rem; font-weight: 500; margin-bottom: 6px; }
+    .subtitle { font-size: 0.9rem; color: #666; margin-bottom: 28px; }
+
+    .cards { display: flex; gap: 20px; flex-wrap: wrap; }
+    .card {
+      flex: 1; min-width: 260px; background: #fff;
+      border: 2px solid transparent; border-radius: 4px;
+      overflow: hidden; cursor: pointer;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .card:hover { border-color: #bbb; }
+    .card.selected { border-color: #111; box-shadow: 0 0 0 1px #111; }
+    .card-preview {
+      padding: 28px 24px 20px;
+      background: #fafafa;
+      border-bottom: 1px solid #eee;
+    }
+    .card-body { padding: 16px 18px 18px; }
+    .card-body h3 { font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; letter-spacing: 0.03em; text-transform: uppercase; font-family: sans-serif; }
+    .card-body p { font-size: 0.8rem; color: #666; line-height: 1.5; font-family: sans-serif; }
+
+    .letter {
+      display: inline-block;
+      width: 24px; height: 24px;
+      background: #111; color: #fff;
+      font-size: 0.7rem; font-weight: 600;
+      text-align: center; line-height: 24px;
+      border-radius: 2px;
+      margin-bottom: 14px;
+      font-family: sans-serif;
+    }
+
+    /* Type A: Modern Sans */
+    .type-a .world-name { font-family: 'Inter', sans-serif; font-size: 1.9rem; font-weight: 300; letter-spacing: -0.02em; color: #111; line-height: 1.1; }
+    .type-a .world-desc { font-family: 'Inter', sans-serif; font-size: 0.8rem; font-weight: 400; color: #888; margin-top: 6px; letter-spacing: 0.02em; }
+    .type-a .nav-label { font-family: 'Inter', sans-serif; font-size: 0.7rem; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; color: #999; margin-bottom: 10px; }
+    .type-a .img-placeholder { width: 100%; height: 100px; background: linear-gradient(135deg, #d4cec9 0%, #b8b0a8 100%); margin-top: 14px; }
+
+    /* Type B: Warm Serif */
+    .type-b .world-name { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 2.4rem; font-weight: 300; font-style: italic; color: #111; line-height: 1.0; letter-spacing: -0.01em; }
+    .type-b .world-desc { font-family: 'Newsreader', Georgia, serif; font-size: 0.85rem; color: #777; margin-top: 7px; }
+    .type-b .nav-label { font-family: 'Newsreader', Georgia, serif; font-size: 0.75rem; color: #999; margin-bottom: 10px; letter-spacing: 0.03em; }
+    .type-b .img-placeholder { width: 100%; height: 100px; background: linear-gradient(135deg, #d4cec9 0%, #b8b0a8 100%); margin-top: 14px; }
+
+    /* Type C: Mixed — sans nav, serif display */
+    .type-c .world-name { font-family: 'Newsreader', Georgia, serif; font-size: 2.1rem; font-weight: 300; color: #111; line-height: 1.1; letter-spacing: -0.01em; }
+    .type-c .world-desc { font-family: 'DM Sans', sans-serif; font-size: 0.78rem; font-weight: 300; color: #888; margin-top: 7px; letter-spacing: 0.01em; }
+    .type-c .nav-label { font-family: 'DM Sans', sans-serif; font-size: 0.65rem; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: #aaa; margin-bottom: 10px; }
+    .type-c .img-placeholder { width: 100%; height: 100px; background: linear-gradient(135deg, #d4cec9 0%, #b8b0a8 100%); margin-top: 14px; }
+
+    .selection-indicator {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: #111; color: #fff;
+      text-align: center; padding: 10px;
+      font-size: 0.8rem; font-family: sans-serif;
+      transform: translateY(100%);
+      transition: transform 0.2s;
+    }
+    .selection-indicator.visible { transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<h2>Typography direction</h2>
+<p class="subtitle">Same structure, three different type feels. Tell me in the terminal which one fits, or none of them.</p>
+
+<div class="cards">
+
+  <div class="card" data-choice="a" onclick="toggleSelect(this)">
+    <div class="card-preview type-a">
+      <div class="letter">A</div>
+      <div class="nav-label">The Soft Dark &nbsp;·&nbsp; Look</div>
+      <div class="world-name">The Soft Dark</div>
+      <div class="world-desc">Creature portraits from somewhere between the known and the not.</div>
+      <div class="img-placeholder"></div>
+    </div>
+    <div class="card-body">
+      <h3>Modern Sans</h3>
+      <p>Inter, light weight. Quiet, editorial, clean. Very contemporary. Leans toward design portfolio more than art studio.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="b" onclick="toggleSelect(this)">
+    <div class="card-preview type-b">
+      <div class="letter">B</div>
+      <div class="nav-label">The Soft Dark &nbsp;·&nbsp; Look</div>
+      <div class="world-name">The Soft Dark</div>
+      <div class="world-desc">Creature portraits from somewhere between the known and the not.</div>
+      <div class="img-placeholder"></div>
+    </div>
+    <div class="card-body">
+      <h3>Warm Serif</h3>
+      <p>Cormorant italic + Newsreader. Elegant, atmospheric, slow. Art-book energy. Similar vibe to current site but lighter and more confident.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="c" onclick="toggleSelect(this)">
+    <div class="card-preview type-c">
+      <div class="letter">C</div>
+      <div class="nav-label">The Soft Dark &nbsp;·&nbsp; Look</div>
+      <div class="world-name">The Soft Dark</div>
+      <div class="world-desc">Creature portraits from somewhere between the known and the not.</div>
+      <div class="img-placeholder"></div>
+    </div>
+    <div class="card-body">
+      <h3>Serif display / sans body</h3>
+      <p>Newsreader for titles, DM Sans light for descriptions. The mix the current site gestures at but cleaner. Readable, modern, but still has warmth.</p>
+    </div>
+  </div>
+
+</div>
+
+<div class="selection-indicator" id="indicator"></div>
+
+<script>
+function toggleSelect(el) {
+  document.querySelectorAll('.card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  const choice = el.dataset.choice;
+  const label = el.querySelector('h3').textContent;
+  if (window.recordChoice) window.recordChoice(choice, label);
+  const ind = document.getElementById('indicator');
+  ind.textContent = 'Selected: ' + label;
+  ind.classList.add('visible');
+}
+</script>
+</body>
+</html>
